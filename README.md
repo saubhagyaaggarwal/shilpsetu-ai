@@ -11,14 +11,14 @@ SHILPSETU AI is an artisan-first marketplace prototype designed to make digital 
 - Product listing support with image and voice inputs.
 - Hindi and English AI-assisted product descriptions and catalogue categorisation through optional Gemini API routes.
 - Artisan pricing assistance and listing moderation support.
-- Buyer product discovery, cart and order/customisation flows included in the prototype UI.
-- Demo voice samples in `assets/voice/`.
+- Buyer product discovery, cart and order/customisation flows in the prototype UI.
+- Browser-local demo workflows and example product data.
 
-> **Prototype scope:** this build is a frontend-led demo. Browser `localStorage` is used for several demo workflows. It is not yet a production marketplace backend, and demo data should not be treated as real customer, payment, order or sales records.
+> **Prototype scope:** this is a frontend-led demonstration. Browser `localStorage` is used for several workflows. It is not a production marketplace backend; demo data should not be treated as real customer, payment, order or sales records.
 
 ## Technology
 
-- HTML5, CSS3 and vanilla JavaScript for the current web interface.
+- HTML5, CSS3 and vanilla JavaScript for the web interface.
 - Node.js for the lightweight local/Docker server.
 - Server-side JavaScript API handlers in `api/` for optional Gemini-powered features.
 - Browser `localStorage` for prototype data and demo interactions.
@@ -34,7 +34,7 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The main marketplace interface starts without any API key. Without `GEMINI_API_KEY`, live AI endpoints return a clear configuration response; the frontend includes manual-entry and/or local fallback paths for the prototype.
+The marketplace interface starts without an API key. Without `GEMINI_API_KEY`, live AI routes return a configuration message while the main interface remains available.
 
 ### Enable live Gemini AI (optional)
 
@@ -69,7 +69,7 @@ Do not commit that `.env` file.
 ```text
 .
 ├── api/                  # Server-side Gemini API handlers
-├── assets/voice/         # Demo voice samples and transcripts
+├── assets/voice/         # Folder for demo voice assets
 ├── index.html            # Main SHILPSETU AI prototype interface
 ├── server.js             # Local/Docker HTTP server and API adapter
 ├── Dockerfile
@@ -78,6 +78,8 @@ Do not commit that `.env` file.
 ├── .gitignore
 └── README.md
 ```
+
+The UI references sample WAV recordings in `assets/voice/`. Those binary demo recordings are not included in this GitHub upload; the `assets/voice/README.md` explains where to add them from the supplied V35 project ZIP. The rest of the prototype UI can be opened without those sample recordings.
 
 ## API routes
 
@@ -89,15 +91,16 @@ Do not commit that `.env` file.
 - `POST /api/moderate-listing`
 - `POST /api/recommendations`
 
-The AI handlers use the server-side `GEMINI_API_KEY` environment variable and do not return the key to the browser.
+The AI handlers use the server-side `GEMINI_API_KEY` environment variable and do not return the key to the browser. The configured model is `gemini-3.5-flash-lite`.
 
 ## Notes for evaluators
 
-- The repository is intended to be public for hackathon evaluation.
-- The application listens on port `3000` inside Docker and serves the actual SHILPSETU AI interface at `/`.
+- This repository is public for hackathon evaluation.
+- The application listens on port `3000` inside Docker and serves the SHILPSETU AI interface at `/`.
 - No secret is required to start the app and view the main screen.
 - Live Gemini functionality requires the evaluator to provide their own API key; the team does not publish credentials.
 - The prototype uses demo content and browser-local storage, not a production database or payment gateway.
+- Docker image building has not yet been verified in this environment; use the included workflow checks to validate Node syntax and the HTTP startup path.
 
 ## Team
 

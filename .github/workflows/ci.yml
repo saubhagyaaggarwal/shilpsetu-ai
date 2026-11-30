@@ -1,0 +1,33 @@
+name: SHILPSETU AI checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          for file in api/*.js; do node --check "$file"; done
+      - name: Start application and verify main screen
+        run: |
+          npm start > /tmp/shilpsetu.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 15); do
+            if curl -fsS http://localhost:3000/ -o /tmp/shilpsetu.html; then break; fi
+            sleep 1
+          done
+          grep -qi "shilpsetu" /tmp/shilpsetu.html
+          curl -fsS http://localhost:3000/api/ai-status
